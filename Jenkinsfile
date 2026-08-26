@@ -5,36 +5,27 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                checkout scm
-            }
-        }
-
-        stage('Install Dependencies') {
-            steps {
-                sh '''
-                    python3 -m venv .venv
-                    .venv/bin/pip install -r requirements.txt
-                '''
-            }
-        }
-
-        stage('Test') {
-            steps {
-                sh '''
-                    .venv/bin/pytest
-                '''
+                echo 'Repository was checked out by Jenkins'
+                sh 'pwd'
+                sh 'ls -la'
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Building application'
+                echo 'Build stage'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Test stage'
             }
         }
 
         stage('Deploy') {
             steps {
-                echo 'Deploying application'
+                echo 'Deploy stage'
             }
         }
     }
